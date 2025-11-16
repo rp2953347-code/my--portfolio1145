@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roopa Portfolio</title>
+  <style>
+    body { margin:0; font-family:Arial; color:white; text-align:center;
+      background:linear-gradient(135deg,#1e3c72,#2a5298,#6dd5ed,#2193b0);
+      background-size:400% 400%; animation:bg 12s ease infinite; }
+    @keyframes bg {0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+    .menu a { margin:0 12px; color:yellow; font-weight:bold; text-decoration:none; }
+    .menu { position:fixed; top:10px; right:10px; padding:10px 18px; border-radius:18px;
+      background:rgba(255,255,255,0.2); backdrop-filter:blur(10px);} 
+    .card { margin:20px auto; width:85%; max-width:600px; padding:20px;
+      background:rgba(255,255,255,0.15); border-radius:12px; backdrop-filter:blur(10px);} 
+    img.icon { width:38px; margin:5px; cursor:pointer; }
+    .profile-pic{width:110px;height:110px;border-radius:50%;margin:auto;border:3px solid #fff;overflow:hidden;cursor:pointer;}
+    .profile-pic img{width:100%;height:100%;object-fit:cover;}
+    #upload{display:none;}
+    input,textarea{width:100%;padding:10px;border-radius:8px;border:none;margin-top:10px;}
+    button{padding:12px;width:100%;border:none;border-radius:8px;background:#ff0;font-weight:bold;cursor:pointer;margin-top:10px;}
+  </style>
+  <style>
+    .theme-btn{position:fixed;left:10px;top:10px;padding:8px 14px;border-radius:8px;background:#ff0;color:#000;font-weight:bold;cursor:pointer;}
+    body.dark{background:#111;color:white;}
+    body.dark .card{background:rgba(255,255,255,0.08);} 
+    body.dark .menu{background:rgba(255,255,255,0.1);} 
+  </style>
+</head>
+<body><button class="theme-btn" onclick="toggleTheme()">Theme</button>
+
+<div class="menu">
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#services">Services</a>
+  <a href="#contact">Contact</a>
+</div><h1>Roopa
+<br><a href="resume.pdf" download style="color:#ff0;font-size:18px;">Download Resume</a></h1>
+<p><a style="color:yellow" href="mailto:rp2953347@gmail.com" target="_blank">rp2953347@gmail.com</a></p><div class="profile-pic" onclick="document.getElementById('upload').click();">
+  <img id="photo" src="">
+</div>
+<input id="upload" type="file" accept="image/*" onchange="loadImg(event)"><div id="about" class="card">
+  <h2>About Me</h2>
+  <p>BCA student & Web Developer creating simple and clean websites.</p>
+</div><div id="skills" class="card">
+  <h2>Skills</h2>
+  <p>HTML • CSS • JS • UI/UX • Responsive Design</p>
+  <a href="https://developer.mozilla.org/en-US/docs/Web" target="_blank" style="color:yellow;">More Skills</a>
+</div><div id="services" class="card">
+  <h2>Services</h2>
+  <p><a href="https://www.w3schools.com/howto/howto_website.asp" target="_blank" style="color:#ff0;">Website Creation</a></p>
+  <p><a href="https://www.figma.com" target="_blank" style="color:#ff0;">UI/UX Design</a></p>
+  <p><a href="https://www.canva.com/create/portfolios/" target="_blank" style="color:#ff0;">Portfolio Creation</a></p>
+</div><div id="contact" class="card">
+  <h2>Contact Me</h2>
+  <input id="n" placeholder="Name">
+  <input id="e" placeholder="Email">
+  <textarea id="m" rows="3" placeholder="Message..."></textarea>
+  <button onclick="sendMsg()">Send</button>
+  <p id="status" style="color:#0f0;"></p>
+</div><h2>My Socials</h2>
+<div>
+  <a href="https://instagram.com" target="_blank"><img class="icon" src="https://cdn-icons-png.flaticon.com/512/2111/2111463.png"></a>
+  <a href="https://facebook.com" target="_blank"><img class="icon" src="https://cdn-icons-png.flaticon.com/512/733/733547.png"></a>
+  <a href="https://linkedin.com" target="_blank"><img class="icon" src="https://cdn-icons-png.flaticon.com/512/3536/3536505.png"></a>
+  <a href="https://twitter.com" target="_blank"><img class="icon" src="https://cdn-icons-png.flaticon.com/512/733/733579.png"></a>
+</div><script>
+function loadImg(e){ document.getElementById("photo").src = URL.createObjectURL(e.target.files[0]); }
+function sendMsg(){ let n=document.getElementById("n").value;
+  let e=document.getElementById("e").value;
+  let m=document.getElementById("m").value;
+  if(!n||!e||!m){document.getElementById("status").textContent="Fill all fields";return;}
+  document.getElementById("status").textContent="Message Sent ✔";
+}
+function toggleTheme(){ document.body.classList.toggle('dark'); }
+</script></body>
+</html>
